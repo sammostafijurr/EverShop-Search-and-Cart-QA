@@ -1,0 +1,462 @@
+{
+  "info": {
+    "name": "Cart quantities and totals",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    }
+  ],
+  "item": [
+    {
+      "name": "C01 GET /cart ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cart",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [], \"total_cents\": 0}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C02 PUT /BLUE 1",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [{\"sku\": \"BLUE\", \"qty\": 1}], \"total_cents\": 1250}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C03 PUT /BLUE 3",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [{\"sku\": \"BLUE\", \"qty\": 3}], \"total_cents\": 3750}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C04 PUT /BLUE 3",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 3}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [{\"sku\": \"BLUE\", \"qty\": 3}], \"total_cents\": 3750}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C05 PUT /BLUE 4",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 4}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C06 PUT /BLUE 0",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C07 PUT /BLUE -1",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": -1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C08 PUT /BLUE 1.5",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 1.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C09 PUT /BLUE 2",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": \"2\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C10 PUT /BLUE True",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": true}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(422));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C11 PUT /BLUE ",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C12 PUT /OTHER 1",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/OTHER",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error present\", () => pm.expect(pm.response.json().error).to.be.a(\"string\").and.not.empty);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C13 PUT /RED 2",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/cart/RED",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"qty\": 2}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [{\"sku\": \"BLUE\", \"qty\": 3}, {\"sku\": \"RED\", \"qty\": 2}], \"total_cents\": 5740}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C14 DELETE /BLUE ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [{\"sku\": \"RED\", \"qty\": 2}], \"total_cents\": 1990}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C15 DELETE /BLUE ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/cart/BLUE",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [{\"sku\": \"RED\", \"qty\": 2}], \"total_cents\": 1990}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C16 DELETE /RED ",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/cart/RED",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [], \"total_cents\": 0}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "C17 GET /cart ",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cart",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Expected status\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Exact cart\", () => pm.expect(pm.response.json()).to.deep.equal({\"items\": [], \"total_cents\": 0}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

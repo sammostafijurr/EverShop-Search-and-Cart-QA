@@ -1,0 +1,28 @@
+threshold {"q":"","calls":[],"count":0,"visible":false}
+threshold {"q":"v","calls":[],"count":0,"visible":false}
+threshold {"q":"va","calls":["va"],"count":10,"visible":true}
+threshold {"q":"vase","calls":["vase"],"count":10,"visible":true}
+threshold {"q":"  ","calls":["  "],"count":10,"visible":true}
+threshold {"q":"☕","calls":[],"count":0,"visible":false}
+debounce ["vase"]
+escape [false,false]
+enter {"q":"coffee cup","url":"https://shop.example/search?keyword=coffee+cup","roundTrip":true}
+enter {"q":"thermos -black","url":"https://shop.example/search?keyword=thermos+-black","roundTrip":true}
+enter {"q":"A&B","url":"https://shop.example/search?keyword=A%26B","roundTrip":true}
+enter {"q":"C++","url":"https://shop.example/search?keyword=C%2B%2B","roundTrip":true}
+enter {"q":"কাপ","url":"https://shop.example/search?keyword=%E0%A6%95%E0%A6%BE%E0%A6%AA","roundTrip":true}
+enter {"q":"100%","url":"https://shop.example/search?keyword=100%25","roundTrip":true}
+enter {"q":"cup#1","url":"https://shop.example/search?keyword=cup%231","roundTrip":true}
+enter {"q":"","url":"https://shop.example/search?keyword=","roundTrip":true}
+select {"keyword":"","searchResults":[],"showing":false,"showResults":false,"busy":false,"href":"/vase"}
+select {"keyword":"","searchResults":[],"showing":false,"showResults":false,"busy":false,"href":"https://shop.example/search?keyword=A+%26+B"}
+filters [{"key":"keyword","operation":"eq","value":"cup"},{"key":"limit","operation":"eq","value":"10"}]
+response {"reply":{"data":{"products":{"items":[]}}},"state":{"keyword":"","searchResults":[],"showing":true,"showResults":true,"busy":false}}
+filters [{"key":"keyword","operation":"eq","value":"cup"},{"key":"limit","operation":"eq","value":"10"}]
+response {"reply":{"error":{"message":"Offline"}},"state":{"keyword":"","searchResults":[],"showing":true,"showResults":true,"busy":false}}
+filters [{"key":"keyword","operation":"eq","value":"cup"},{"key":"limit","operation":"eq","value":"10"}]
+response {"reply":{"data":{"products":{"items":[{"productId":1,"name":"Cup","price":{"regular":{"text":"$15"},"special":{"text":"$12"}}}]}}},"state":{"keyword":"","searchResults":[{"id":1,"title":"Cup","price":"$12","type":"product"}],"showing":true,"showResults":true,"busy":false}}
+before delayed vase {"keyword":"cup","searchResults":[{"title":"Cup"}],"showing":true,"showResults":true,"busy":false}
+after delayed vase {"keyword":"cup","searchResults":[{"title":"Vase"}],"showing":true,"showResults":true,"busy":false}
+before delayed vase {"keyword":"v","searchResults":[],"showing":true,"showResults":false,"busy":true}
+after delayed vase {"keyword":"v","searchResults":[{"title":"Vase"}],"showing":true,"showResults":true,"busy":false}

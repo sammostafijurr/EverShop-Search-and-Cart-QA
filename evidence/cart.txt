@@ -1,0 +1,18 @@
+C01 GET /cart {} -> 200 | SQL {} | 0 cents | PASS
+C02 PUT /cart/BLUE {'qty': 1} -> 200 | SQL {'BLUE': 1} | 1250 cents | PASS
+C03 PUT /cart/BLUE {'qty': 3} -> 200 | SQL {'BLUE': 3} | 3750 cents | PASS
+C04 PUT /cart/BLUE {'qty': 3} -> 200 | SQL {'BLUE': 3} | 3750 cents | PASS
+C05 PUT /cart/BLUE {'qty': 4} -> 409 | SQL {'BLUE': 3} | 3750 cents | PASS
+C06 PUT /cart/BLUE {'qty': 0} -> 422 | SQL {'BLUE': 3} | 3750 cents | PASS
+C07 PUT /cart/BLUE {'qty': -1} -> 422 | SQL {'BLUE': 3} | 3750 cents | PASS
+C08 PUT /cart/BLUE {'qty': 1.5} -> 422 | SQL {'BLUE': 3} | 3750 cents | PASS
+C09 PUT /cart/BLUE {'qty': '2'} -> 422 | SQL {'BLUE': 3} | 3750 cents | PASS
+C10 PUT /cart/BLUE {'qty': True} -> 422 | SQL {'BLUE': 3} | 3750 cents | PASS
+C11 PUT /cart/BLUE {} -> 400 | SQL {'BLUE': 3} | 3750 cents | PASS
+C12 PUT /cart/OTHER {'qty': 1} -> 404 | SQL {'BLUE': 3} | 3750 cents | PASS
+C13 PUT /cart/RED {'qty': 2} -> 200 | SQL {'BLUE': 3, 'RED': 2} | 5740 cents | PASS
+C14 DELETE /cart/BLUE {} -> 200 | SQL {'RED': 2} | 1990 cents | PASS
+C15 DELETE /cart/BLUE {} -> 200 | SQL {'RED': 2} | 1990 cents | PASS
+C16 DELETE /cart/RED {} -> 200 | SQL {} | 0 cents | PASS
+C17 GET /cart {} -> 200 | SQL {} | 0 cents | PASS
+17 checks passed
