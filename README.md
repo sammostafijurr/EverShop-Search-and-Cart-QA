@@ -1,4 +1,8 @@
-# EverShop product search and cart QA
+# EverShop manual testing and cart API checks
+
+[Download the Excel report](reports/EverShop-Manual-Testing.xlsx?raw=true) · [Browse the cases on GitHub](reports/search-test-cases.csv)
+
+The workbook separates manual image review, live test scenarios and isolated component checks. Filter the Cases sheet by status, then use the case IDs to look up the two bug reports in Findings.
 
 A shopper types **vase**, then changes it to **cup**. If the first reply arrives last, which suggestions appear? In an isolated test of EverShop's search logic, the field still said cup but the suggestions switched back to Vase. [See the four state changes](evidence/checks.txt#L25-L28).
 
