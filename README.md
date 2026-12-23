@@ -1,5 +1,9 @@
 # EverShop manual testing and search behaviour
 
+[![CI](https://github.com/sammostafijurr/EverShop-Search-and-Cart-QA/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sammostafijurr/EverShop-Search-and-Cart-QA/actions/workflows/ci.yml)
+
+On pushes and pull requests, GitHub Actions runs `python cart/test_cart.py`. The 17 checks compare HTTP responses with the local SQLite state. The manual EverShop cases are tracked separately.
+
 I revisited the product search exercise from my Ostad SQA course to answer a question about timing. If a shopper changes the search term while the first request is still in flight, which results do they see?
 
 In a test with controlled responses, I searched for **vase**, then **cup**. The cup suggestions appeared first. When the slower vase response arrived, the field still said “cup” but the suggestions changed to “Vase”. [Follow the sequence in the test log](evidence/checks.txt#L25-L28).
