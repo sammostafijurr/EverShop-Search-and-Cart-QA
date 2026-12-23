@@ -1,17 +1,26 @@
-# Cart API and SQL checks
+# Shopping cart API tests with Python and SQLite
 
-If a shopper has three blue items and asks for a fourth, the API should reject the change **and keep the original three**. Checking the HTTP status alone misses the second half of that rule.
+The store has three blue items in stock. A shopper adds all three, then changes the quantity to four. The API returns **409 Conflict**. Did the failed update change the order?
 
-This is a small local Python and SQLite exercise. It has its own API and sample data, independent of EverShop. BLUE costs 1,250 cents with three in stock. RED costs 995 cents with five in stock. PUT sets the quantity. DELETE is safe to repeat. A fresh server starts empty.
+In [case C05](../evidence/cart.txt#L5), the database still showed three units and a total of $37.50. That second check matters because a server can return the right error after writing the wrong quantity.
 
-## Reproduce the run
+## Run the 17 checks
 
-From this directory with Python 3.10 or later, run `python test_cart.py`. It starts a temporary loopback HTTP server, sends 17 requests in order and closes the server. No packages or accounts are required.
+From the `cart` directory, run `python test_cart.py` with Python 3.10 or newer. It uses the standard library, starts a local server with an empty in-memory database and shuts it down when the run ends. No account or external store is involved.
 
-[HTTP and database log](../evidence/cart.txt) · [SQL totals](totals.sql) · [Test inputs and assertions](test_cart.py)
+The [Python test](test_cart.py) checks the HTTP status and response body, reads the stored items, then runs a [SQL query](totals.sql) to check the unit count and total in cents. [All 17 checks passed in the recorded run](../evidence/cart.txt).
 
-The test compares each stored SKU and quantity with the expected cart, then uses a SQL join to check the unit count and total. C03–C05 cover the stock boundary and repeat requests. C06–C12 check rejected input. C13 checks the mixed cart at 5,740 cents. C14–C17 remove both items and verify the empty state.
+| Cases | What to look for |
+| --- | --- |
+| C01–C05 | An empty cart, a valid change, a repeated update and a request over the stock limit |
+| C06–C12 | Invalid quantities, missing data and an unknown product |
+| C13 | Three blue items at $12.50 and two red items at $9.95 come to $57.40 |
+| C14–C17 | Removing the same item twice leaves the other item intact. Removing the last item brings the total to zero. |
 
-## Try the same requests in Postman
+## Replay the requests in Postman
 
-Run `python server.py` in a separate terminal. Import [the collection](cart.postman_collection.json) and run the folder in order with the default local URL. Restart the server between runs to reset its in-memory data. The collection checks response status and body. The recorded execution used the Python HTTP client and SQL checks. Postman execution is still unverified.
+Start `python server.py` in a separate terminal. Import the [collection](cart.postman_collection.json), keep the default local URL and run the requests in order. Restart the server before repeating the sequence.
+
+The collection checks the HTTP responses. The saved results came from the Python run, which also checked SQLite. The Postman collection hasn’t been run here.
+
+This is a local practice API with sample products. Its results are separate from the [EverShop search report](../README.md).
